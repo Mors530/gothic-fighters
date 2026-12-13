@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0910">
+<meta name="description" content="Каталог 30 готических бойцов для арены ElgatoTwitchBot: спрайты, алиасы и команды управления с копированием в один клик.">
+<title>Готические бойцы — каталог 30 скинов</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0910'/%3E%3Cpath d='M23 6a11 11 0 1 0 0 20A13 13 0 0 1 23 6z' fill='%23a97bff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#09080f;
+    --bg-2:#0f0d17;
+    --panel:#14111d;
+    --panel-2:#1a1624;
+    --ink:#ece8f6;
+    --muted:#9d95b4;
+    --faint:#6f6885;
+    --line:rgba(186,170,232,.20);
+    --line-hot:rgba(169,123,255,.62);
+    --violet:#a97bff;
+    --violet-soft:#c9b0ff;
+    --crimson:#e0405a;
+    --crimson-deep:#8e1730;
+    --silver:#cfc9de;
+    --radius:16px;
+    --shadow:0 18px 40px -24px #000;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(1100px 520px at 50% -8%, rgba(88,44,150,.42), transparent 62%),
+      radial-gradient(720px 460px at 104% 4%, rgba(160,22,54,.20), transparent 62%),
+      radial-gradient(760px 520px at -6% 22%, rgba(64,40,120,.22), transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%);
+    background-attachment:fixed;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:repeating-linear-gradient(180deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px);
+    opacity:.5;
+    mix-blend-mode:overlay;
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;width:min(1220px,100%);margin:0 auto;padding:26px 16px 56px}
+  @media (min-width:720px){.wrap{padding:38px 26px 72px}}
+
+  /* ---------------------------------------------------------------- header */
+  .moon{
+    position:absolute;top:-40px;right:2%;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle at 38% 34%, #efe7ff 0%, #cdbcf2 42%, #8f7cbb 70%, #3b3054 100%);
+    box-shadow:0 0 90px 26px rgba(150,112,235,.26), inset -18px -14px 42px rgba(20,12,40,.55);
+    opacity:.20;filter:blur(.4px);pointer-events:none;z-index:-1;
+  }
+  header.hero{position:relative;text-align:center;padding:6px 0 30px}
+  @media (min-width:720px){header.hero{padding:10px 0 38px}}
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--violet-soft);
+    border:1px solid var(--line);border-radius:999px;
+    padding:7px 15px;background:rgba(24,19,36,.72);
+    box-shadow:inset 0 0 22px rgba(140,95,235,.14);
+  }
+  .kicker i{width:6px;height:6px;border-radius:50%;background:var(--crimson);box-shadow:0 0 10px 2px rgba(224,64,90,.7)}
+  h1{
+    margin:18px 0 10px;font-size:clamp(27px,7vw,50px);line-height:1.04;
+    letter-spacing:.055em;text-transform:uppercase;font-weight:800;
+    background:linear-gradient(180deg,#fff 6%,#e3d9ff 42%,#a583e8 78%,#7c5bb8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 22px rgba(150,105,240,.38));
+  }
+  .hero p.sub{margin:0 auto;max-width:610px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 0}
+  .stat{
+    font-size:12px;letter-spacing:.06em;color:var(--silver);
+    border:1px solid var(--line);background:rgba(20,17,30,.8);border-radius:10px;
+    padding:7px 12px;white-space:nowrap;
+  }
+  .stat b{color:#fff;font-weight:700}
+  .stat.hot{border-color:rgba(224,64,90,.42);color:#ffd7de;background:rgba(60,14,26,.55)}
+
+  /* ------------------------------------------------------------------ panels */
+  .panel{
+    position:relative;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(24,20,35,.92),rgba(14,12,21,.94));
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.045);
+    padding:20px 16px;
+  }
+  @media (min-width:720px){.panel{padding:26px 26px}}
+  .panel + .panel{margin-top:16px}
+  .panel::after{
+    content:"";position:absolute;left:14px;right:14px;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(169,123,255,.55),rgba(224,64,90,.45),transparent);
+    opacity:.85;border-radius:1px;
+  }
+  .panel h2{
+    margin:0 0 6px;font-size:15px;letter-spacing:.18em;text-transform:uppercase;
+    color:#fff;font-weight:700;display:flex;align-items:center;gap:10px;
+  }
+  .panel h2::before{content:"";width:3px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--crimson),var(--violet))}
+  .panel .lead{margin:0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.62;max-width:760px}
+  .panel .lead b{color:var(--ink)}
+  .panel .lead em{color:var(--violet-soft);font-style:normal}
+
+  .how{display:grid;gap:20px}
+  @media (min-width:940px){.how{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:26px}}
+  .how .steps{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:10px}
+  .how .steps li{
+    position:relative;padding:11px 13px 11px 42px;border-radius:11px;
+    border:1px solid rgba(186,170,232,.13);background:rgba(21,17,31,.7);
+    color:var(--muted);font-size:13px;line-height:1.55;
+  }
+  .how .steps li::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;left:11px;top:11px;width:21px;height:21px;border-radius:50%;
+    display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;
+    background:linear-gradient(160deg,var(--crimson),var(--crimson-deep));
+    box-shadow:0 0 14px rgba(224,64,90,.4);
+  }
+  .how .steps li b{color:var(--ink)}
+  .how .steps li code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:12px;color:var(--violet-soft)}
+  .tip{
+    margin-top:12px;padding:11px 13px;border-radius:11px;font-size:12.5px;line-height:1.55;
+    border:1px dashed rgba(169,123,255,.34);background:rgba(45,28,76,.35);color:var(--muted);
+  }
+  .tip b{color:var(--violet-soft)}
+
+  /* --------------------------------------------------------------- commands */
+  .cmdgrid{display:grid;gap:8px}
+  @media (min-width:560px){.cmdgrid{grid-template-columns:1fr 1fr}}
+  .cmd{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+    border:1px solid rgba(186,170,232,.16);border-radius:11px;
+    background:linear-gradient(180deg,rgba(26,22,38,.9),rgba(17,14,26,.9));
+    color:var(--ink);font:inherit;font-size:12.5px;line-height:1.35;
+    padding:9px 11px;transition:border-color .18s,box-shadow .18s,transform .18s,background .18s;
+  }
+  .cmd:hover,.cmd:focus-visible{
+    border-color:var(--line-hot);outline:none;
+    background:linear-gradient(180deg,rgba(42,30,66,.95),rgba(24,17,38,.95));
+    box-shadow:0 0 0 1px rgba(169,123,255,.22),0 10px 26px -14px rgba(120,70,220,.85);
+    transform:translateY(-1px);
+  }
+  .cmd .keys{display:flex;flex-wrap:wrap;gap:4px;flex:0 0 auto;max-width:104px}
+  kbd{
+    display:inline-block;font-family:"Cascadia Mono",Consolas,"Courier New",monospace;
+    font-size:11.5px;line-height:1;padding:5px 6px;border-radius:6px;
+    color:#f2eaff;background:rgba(58,40,92,.75);
+    border:1px solid rgba(169,123,255,.34);box-shadow:inset 0 -1px 0 rgba(0,0,0,.4);
+    white-space:nowrap;
+  }
+  .cmd .txt{color:var(--muted);min-width:0}
+  .cmd .txt b{display:block;color:var(--ink);font-weight:600;font-size:12.5px}
+  .cmd-badge{
+    margin-left:auto;flex:0 0 auto;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--faint);border:1px solid rgba(186,170,232,.16);border-radius:6px;padding:3px 5px;
+  }
+  .cmd:hover .cmd-badge{color:var(--violet-soft);border-color:rgba(169,123,255,.4)}
+
+  /* ----------------------------------------------------------------- toolbar */
+  .toolbar{display:grid;gap:12px;margin-top:18px}
+  @media (min-width:820px){.toolbar{grid-template-columns:1fr auto}}
+  .modes{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+  .modes .lbl{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-right:2px}
+  .segment{display:inline-flex;padding:3px;border-radius:11px;border:1px solid var(--line);background:rgba(11,9,18,.75);gap:3px}
+  .segment button{
+    cursor:pointer;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-size:12.5px;
+    color:var(--muted);background:transparent;transition:background .18s,color .18s,box-shadow .18s;
+    white-space:nowrap;
+  }
+  .segment button:hover{color:var(--ink)}
+  .segment button[aria-pressed="true"]{
+    color:#fff;background:linear-gradient(160deg,rgba(120,70,210,.9),rgba(78,42,140,.9));
+    box-shadow:0 0 0 1px rgba(190,155,255,.34),0 8px 20px -12px #8a5cf0;
+  }
+  .search{display:flex;gap:8px;flex-wrap:wrap}
+  .field{position:relative;flex:1 1 220px;min-width:190px}
+  .field svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.55;pointer-events:none}
+  input[type="search"]{
+    width:100%;font:inherit;font-size:13.5px;color:var(--ink);
+    background:rgba(11,9,18,.85);border:1px solid var(--line);border-radius:11px;
+    padding:11px 34px 11px 35px;outline:none;transition:border-color .18s,box-shadow .18s;
+    -webkit-appearance:none;appearance:none;
+  }
+  input[type="search"]::placeholder{color:var(--faint)}
+  input[type="search"]:focus{border-color:var(--line-hot);box-shadow:0 0 0 3px rgba(169,123,255,.16)}
+  input[type="search"]::-webkit-search-cancel-button{display:none}
+  .clear{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    border:0;background:transparent;color:var(--faint);cursor:pointer;font-size:16px;
+    line-height:1;padding:4px 6px;border-radius:6px;display:none;
+  }
+  .clear:hover{color:var(--crimson)}
+  .field.has-value .clear{display:block}
+  .btn{
+    cursor:pointer;font:inherit;font-size:12.5px;letter-spacing:.04em;white-space:nowrap;
+    color:#ffe9ee;background:linear-gradient(160deg,rgba(160,32,60,.92),rgba(96,18,40,.92));
+    border:1px solid rgba(224,64,90,.5);border-radius:11px;padding:11px 15px;
+    transition:transform .16s,box-shadow .18s,filter .18s;
+    box-shadow:0 10px 24px -16px rgba(224,64,90,.95);
+  }
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.1);box-shadow:0 12px 28px -14px rgba(224,64,90,1)}
+  .btn:active{transform:translateY(0) scale(.985)}
+  .btn.ghost{
+    color:var(--violet-soft);background:rgba(24,19,36,.85);border-color:var(--line);
+    box-shadow:none;
+  }
+  .btn.ghost:hover{border-color:var(--line-hot);color:#fff}
+  .found{margin:14px 0 0;font-size:12px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+  .found b{color:var(--violet-soft)}
+
+  /* -------------------------------------------------------------------- grid */
+  .grid{
+    display:grid;gap:12px;margin-top:14px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  @media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+  @media (min-width:920px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media (min-width:1240px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+  .card{
+    position:relative;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;
+    border:1px solid rgba(186,170,232,.17);border-radius:13px;
+    background:linear-gradient(180deg,rgba(26,22,38,.94),rgba(15,13,23,.96));
+    text-align:left;padding:0;outline:none;
+    transition:transform .2s cubic-bezier(.2,.7,.3,1),border-color .2s,box-shadow .24s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .card:hover,.card:focus-visible{
+    transform:translateY(-4px);
+    border-color:var(--line-hot);
+    box-shadow:0 0 0 1px rgba(169,123,255,.3),0 22px 42px -26px rgba(140,80,240,.95),0 0 34px -12px rgba(169,123,255,.4);
+  }
+  .card:active{transform:translateY(-1px) scale(.995)}
+  .card[hidden]{display:none !important}
+  .card .num{
+    position:absolute;top:8px;right:9px;font-size:10px;letter-spacing:.1em;
+    color:rgba(207,201,222,.42);font-variant-numeric:tabular-nums;
+  }
+  .sprite{
+    position:relative;height:124px;
+    background:
+      radial-gradient(70% 62% at 50% 96%, rgba(120,80,210,.34), transparent 72%),
+      radial-gradient(52% 40% at 50% 22%, rgba(190,170,240,.10), transparent 70%);
+  }
+  @media (min-width:640px){.sprite{height:150px}}
+  .sprite::after{
+    content:"";position:absolute;left:16%;right:16%;bottom:7px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(169,123,255,.55),transparent);
+  }
+  .sprite img{
+    position:absolute;z-index:1;left:8px;top:10px;
+    width:calc(100% - 16px);height:calc(100% - 10px);
+    object-fit:contain;object-position:center bottom;
+    filter:drop-shadow(0 12px 18px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(140,95,235,.22));
+    transition:transform .25s ease,filter .25s ease;
+  }
+  .card:hover .sprite img{
+    transform:translateY(-3px) scale(1.03);
+    filter:drop-shadow(0 14px 20px rgba(0,0,0,.7)) drop-shadow(0 0 20px rgba(169,123,255,.5));
+  }
+  .meta{padding:9px 10px 11px;border-top:1px solid rgba(186,170,232,.13)}
+  .meta h3{margin:0 0 3px;font-size:13.5px;line-height:1.25;font-weight:700;color:#fff;letter-spacing:.01em}
+  .meta .desc{
+    margin:0 0 6px;font-size:11px;line-height:1.4;color:var(--muted);
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .meta .aliases{
+    margin:0;font-size:10.5px;line-height:1.4;color:#b39ce8;letter-spacing:.02em;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .sprite .copy-hint{
+    position:absolute;z-index:2;left:50%;bottom:8px;transform:translate(-50%,6px);
+    max-width:calc(100% - 14px);padding:4px 9px;border-radius:999px;
+    font-size:10.5px;letter-spacing:.02em;line-height:1.2;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+    color:#f4eeff;background:rgba(30,20,52,.95);border:1px solid rgba(169,123,255,.55);
+    box-shadow:0 8px 20px -10px #000,0 0 18px -10px rgba(169,123,255,.9);
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+  }
+  .card:hover .sprite .copy-hint,.card:focus-visible .sprite .copy-hint{opacity:1;transform:translate(-50%,0)}
+  .card.flash{
+    animation:flash 1.15s ease;
+    border-color:rgba(255,214,222,.85);
+  }
+  .card.flash .sprite img{filter:drop-shadow(0 0 26px rgba(224,64,90,.85))}
+  @keyframes flash{
+    0%{box-shadow:0 0 0 0 rgba(224,64,90,.75),0 0 50px 6px rgba(169,123,255,.55)}
+    60%{box-shadow:0 0 0 2px rgba(224,64,90,.35),0 0 40px 2px rgba(169,123,255,.28)}
+    100%{box-shadow:0 0 0 0 rgba(224,64,90,0)}
+  }
+  .empty{
+    display:none;margin:22px 0 4px;padding:26px 18px;text-align:center;
+    border:1px dashed rgba(186,170,232,.24);border-radius:13px;color:var(--faint);font-size:13.5px;
+  }
+  .empty.show{display:block}
+  .empty b{color:var(--violet-soft)}
+
+  /* -------------------------------------------------------------------- toast */
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+    z-index:60;max-width:calc(100vw - 32px);
+    display:flex;align-items:center;gap:9px;
+    padding:11px 16px;border-radius:12px;
+    background:linear-gradient(180deg,rgba(30,24,46,.98),rgba(16,13,25,.98));
+    border:1px solid var(--line-hot);
+    box-shadow:0 20px 46px -20px #000,0 0 26px -8px rgba(169,123,255,.6);
+    color:#f4eefc;font-size:13px;line-height:1.35;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .22s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast .dot{width:7px;height:7px;border-radius:50%;background:var(--crimson);box-shadow:0 0 10px 2px rgba(224,64,90,.8);flex:0 0 auto}
+  .toast b{color:#fff;font-weight:600}
+  .toast.err{border-color:rgba(224,64,90,.75)}
+  .toast.err .dot{background:#ff8fa0}
+
+  footer{margin-top:30px;text-align:center;color:#5d5773;font-size:11.5px;line-height:1.8;letter-spacing:.04em}
+  footer b{color:#8b82a5;font-weight:600}
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="moon" aria-hidden="true"></div>
+    <span class="kicker"><i aria-hidden="true"></i>ElgatoTwitchBot · арена внизу экрана</span>
+    <h1>Готические бойцы</h1>
+    <p class="sub">Все 30 скинов арены: спрайт, русское имя, алиасы и точные команды. Клик по карточке — и команда уже в буфере обмена.</p>
+    <div class="stats">
+      <span class="stat hot">Награда <b>«Призвать бойца»</b></span>
+      <span class="stat"><b>300</b> баллов</span>
+      <span class="stat"><b>5</b> минут на арене</span>
+      <span class="stat">до <b>12</b> бойцов</span>
+      <span class="stat"><b>30</b> скинов</span>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="how-title">
+    <h2 id="how-title">Как призвать и управлять</h2>
+    <p class="lead">
+      Награда <b>«Призвать бойца»</b> за <b>300 баллов</b> канала поднимает твоего бойца на арену на <b>5 минут</b>,
+      одновременно держится до <b>12 бойцов</b>. В поле награды впиши имя скина (<em>кицунэ</em>, <em>кот</em>, <em>ведьма</em>)
+      или любое слово — тогда боец будет случайным. Дальше управляй из чата: до трёх команд в одном сообщении, регистр не важен,
+      русская раскладка и стрелки работают.
+    </p>
+    <div class="how">
+      <div>
+        <ol class="steps">
+          <li>Награда <b>«Призвать бойца»</b> → 300 баллов → имя скина или любое слово.</li>
+          <li>Смена образа на арене: <code>!скин кицунэ</code>, полный список — <code>!скины</code>.</li>
+          <li>Бей и уклоняйся: <code>!e</code> меч, <code>!f</code> пистолет, <code>!s</code> блок, <code>!w</code> прыжок.</li>
+          <li>Повтор команды не блокируется фильтром Twitch: <code>!d2</code>, <code>!dd</code>, <code>!d3</code>.</li>
+        </ol>
+        <p class="tip"><b>Комбо:</b> до 3 команд в одном сообщении — <code>!d !e</code> (рывок и удар), <code>!w !f</code> (прыжок и выстрел в воздухе).</p>
+      </div>
+      <div class="cmdgrid" id="cmdgrid">
+        <button class="cmd" type="button" data-copy="!a"><span class="keys"><kbd>!a</kbd><kbd>←</kbd></span><span class="txt"><b>Шаг влево</b>!aa / !a2 — дальше</span><span class="cmd-badge">copy</span></button>
+        <button class="cmd" type="button" data-copy="!d"><span class="keys"><kbd>!d</kbd><kbd>→</kbd></span><span class="txt"><b>Шаг вправо</b>!dd / !d2 — дальше</span><span class="cmd-badge">copy</span></button>
+        <button class="cmd" type="button" data-copy="!w"><span class="keys"><kbd>!w</kbd><kbd>↑</kbd></span><span class="txt"><b>Прыжок с сальто</b>перепрыгнуть пулю</span><span class="cmd-badge">copy</span></button>
+        <button class="cmd" type="button" data-copy="!s"><span class="keys"><kbd>!s</kbd><kbd>↓</kbd></span><span class="txt"><b>Перекат-блок</b>−70 % урона и уклон от пуль</span><span class="cmd-badge">copy</span></button>
+        <button class="cmd" type="button" data-copy="!e"><span class="keys"><kbd>!e</kbd></span><span class="txt"><b>Меч</b>удар вблизи, 28–34 урона</span><span class="cmd-badge">copy</span></button>
+        <button class="cmd" type="button" data-copy="!f"><span class="keys"><kbd>!f</kbd></span><span class="txt"><b>Пистолет</b>выстрел, 18–22 урона</span><span class="cmd-badge">copy</span></button>
+        <button class="cmd" type="button" data-copy="!q"><span class="keys"><kbd>!q</kbd></span><span class="txt"><b>Сальто-танец</b>красивый разворот 2.5D</span><span class="cmd-badge">copy</span></button>
+        <button class="cmd" type="button" data-copy="!дуэль @ник"><span class="keys"><kbd>!дуэль @ник</kbd></span><span class="txt"><b>Дуэль</b>рывок к сопернику и удар</span><span class="cmd-badge">copy</span></button>
+        <button class="cmd" type="button" data-copy="!скин кицунэ"><span class="keys"><kbd>!скин &lt;имя&gt;</kbd></span><span class="txt"><b>Сменить скин</b>например !скин кицунэ</span><span class="cmd-badge">copy</span></button>
+        <button class="cmd" type="button" data-copy="!скины"><span class="keys"><kbd>!скины</kbd></span><span class="txt"><b>Список скинов</b>все 30 имён в чат</span><span class="cmd-badge">copy</span></button>
+        <button class="cmd" type="button" data-copy="!d !e"><span class="keys"><kbd>!d !e</kbd></span><span class="txt"><b>Комбо</b>рывок и сразу удар мечом</span><span class="cmd-badge">copy</span></button>
+        <button class="cmd" type="button" data-copy="!w !f"><span class="keys"><kbd>!w !f</kbd></span><span class="txt"><b>Комбо</b>прыжок и выстрел в воздухе</span><span class="cmd-badge">copy</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="cat-title">
+    <h2 id="cat-title">Каталог скинов</h2>
+    <p class="lead">Выбери режим копирования, найди бойца по имени или алиасу и нажми на карточку — в буфере окажется нужное значение.</p>
+
+    <div class="toolbar">
+      <div class="modes">
+        <span class="lbl">Клик копирует</span>
+        <div class="segment" role="group" aria-label="Режим копирования">
+          <button type="button" id="mode-reward" aria-pressed="true">Для награды (300 баллов)</button>
+          <button type="button" id="mode-chat" aria-pressed="false">Сменить в чате</button>
+        </div>
+      </div>
+      <div class="search">
+        <div class="field" id="field">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="#9d95b4" stroke-width="1.6"/><path d="M11 11l3.2 3.2" stroke="#9d95b4" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <label class="visually-hidden" for="q">Поиск по названию или алиасу</label>
+          <input id="q" type="search" placeholder="Поиск: кицунэ, кот, вампир…" autocomplete="off" spellcheck="false">
+          <button class="clear" type="button" id="clear" aria-label="Очистить поиск">×</button>
+        </div>
+        <button class="btn" type="button" id="random">Случайный скин</button>
+      </div>
+    </div>
+
+    <p class="found" id="found">Найдено: <b>30</b> из 30</p>
+
+    <div class="grid" id="grid">
+      <article class="card" role="button" tabindex="0" data-reward="альтушка" data-cmd="!скин альтушка" data-search="альтушка altushka altushka альтушка альтушка · альтуш · alt 1 альтушка альтуш altushka alt" title="Альтушка: Кислый взгляд и чёрный макияж." aria-label="Альтушка — скопировать команду">
+        <span class="num" aria-hidden="true">01</span>
+        <div class="sprite"><img src="img/altushka.png" alt="Спрайт: Альтушка" width="110" height="160" decoding="async"><span class="copy-hint">Копировать: альтушка</span></div>
+        <div class="meta">
+          <h3>Альтушка</h3>
+          <p class="desc">Кислый взгляд и чёрный макияж.</p>
+          <p class="aliases">альтушка · альтуш · alt +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="эмо" data-cmd="!скин эмо" data-search="эмо-бой emo_boy emo boy эмо эмобой · эмо · emoboy 2 эмобой эмо emoboy emo boy emo_boy" title="Эмо-бой: Чёлка на глаз, драма в сердце." aria-label="Эмо-бой — скопировать команду">
+        <span class="num" aria-hidden="true">02</span>
+        <div class="sprite"><img src="img/emo_boy.png" alt="Спрайт: Эмо-бой" width="84" height="160" decoding="async"><span class="copy-hint">Копировать: эмо</span></div>
+        <div class="meta">
+          <h3>Эмо-бой</h3>
+          <p class="desc">Чёлка на глаз, драма в сердце.</p>
+          <p class="aliases">эмобой · эмо · emoboy +2</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="эмогерл" data-cmd="!скин эмогерл" data-search="эмо-герл emo_girl emo girl эмогерл эмогерл · эмогел · эмогерла · emogirl 1 эмогерл эмогел эмогерла emogirl emo_girl" title="Эмо-гёрл: Гольфы, наушники, тихая ярость." aria-label="Эмо-гёрл — скопировать команду">
+        <span class="num" aria-hidden="true">03</span>
+        <div class="sprite"><img src="img/emo_girl.png" alt="Спрайт: Эмо-гёрл" width="120" height="160" decoding="async"><span class="copy-hint">Копировать: эмогерл</span></div>
+        <div class="meta">
+          <h3>Эмо-гёрл</h3>
+          <p class="desc">Гольфы, наушники, тихая ярость.</p>
+          <p class="aliases">эмогерл · эмогёл · эмогерла · emogirl +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="зумер" data-cmd="!скин зумер" data-search="зумер zoomer zoomer зумер зумер · думер 1 зумер думер zoomer" title="Зумер: Энергетик, скролл и вечный движ." aria-label="Зумер — скопировать команду">
+        <span class="num" aria-hidden="true">04</span>
+        <div class="sprite"><img src="img/zoomer.png" alt="Спрайт: Зумер" width="89" height="160" decoding="async"><span class="copy-hint">Копировать: зумер</span></div>
+        <div class="meta">
+          <h3>Зумер</h3>
+          <p class="desc">Энергетик, скролл и вечный движ.</p>
+          <p class="aliases">зумер · думер +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="гранж" data-cmd="!скин гранж" data-search="гранж grunge grunge гранж гранж · скейтер 1 гранж скейтер grunge" title="Гранж: Растянутая футболка и кеды." aria-label="Гранж — скопировать команду">
+        <span class="num" aria-hidden="true">05</span>
+        <div class="sprite"><img src="img/grunge.png" alt="Спрайт: Гранж" width="100" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: гранж</span></div>
+        <div class="meta">
+          <h3>Гранж</h3>
+          <p class="desc">Растянутая футболка и кеды.</p>
+          <p class="aliases">гранж · скейтер +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="пастель" data-cmd="!скин пастель" data-search="пастель-гот pastel_goth pastel goth пастель пастель · пастельгот · pastel 1 пастель пастельгот pastel pastel_goth" title="Пастель-гот: Нежная тьма в сиреневых тонах." aria-label="Пастель-гот — скопировать команду">
+        <span class="num" aria-hidden="true">06</span>
+        <div class="sprite"><img src="img/pastel_goth.png" alt="Спрайт: Пастель-гот" width="99" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: пастель</span></div>
+        <div class="meta">
+          <h3>Пастель-гот</h3>
+          <p class="desc">Нежная тьма в сиреневых тонах.</p>
+          <p class="aliases">пастель · пастельгот · pastel +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="рыцарь" data-cmd="!скин рыцарь" data-search="рыцарь луны moon_knight moon knight рыцарь рыцарь · луна · moon 1 рыцарь луна moon moon_knight" title="Рыцарь Луны: Клинок из лунного света." aria-label="Рыцарь Луны — скопировать команду">
+        <span class="num" aria-hidden="true">07</span>
+        <div class="sprite"><img src="img/moon_knight.png" alt="Спрайт: Рыцарь Луны" width="129" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: рыцарь</span></div>
+        <div class="meta">
+          <h3>Рыцарь Луны</h3>
+          <p class="desc">Клинок из лунного света.</p>
+          <p class="aliases">рыцарь · луна · moon +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="ведьма" data-cmd="!скин ведьма" data-search="ведьма witch witch ведьма ведьма 1 ведьма witch" title="Ведьма: Ритуальный нож и злые травы." aria-label="Ведьма — скопировать команду">
+        <span class="num" aria-hidden="true">08</span>
+        <div class="sprite"><img src="img/witch.png" alt="Спрайт: Ведьма" width="145" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: ведьма</span></div>
+        <div class="meta">
+          <h3>Ведьма</h3>
+          <p class="desc">Ритуальный нож и злые травы.</p>
+          <p class="aliases">ведьма +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="вампир" data-cmd="!скин вампир" data-search="вампир vampire vampire вампир вампир 1 вампир vampire" title="Вампир: Кружева, клыки, охота в ночи." aria-label="Вампир — скопировать команду">
+        <span class="num" aria-hidden="true">09</span>
+        <div class="sprite"><img src="img/vampire.png" alt="Спрайт: Вампир" width="138" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: вампир</span></div>
+        <div class="meta">
+          <h3>Вампир</h3>
+          <p class="desc">Кружева, клыки, охота в ночи.</p>
+          <p class="aliases">вампир +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="чумной" data-cmd="!скин чумной" data-search="чумной доктор plague_doctor plague doctor чумной доктор · чумной · plague 1 доктор чумной plague plague_doctor" title="Чумной доктор: Маска с клювом и чумной туман." aria-label="Чумной доктор — скопировать команду">
+        <span class="num" aria-hidden="true">10</span>
+        <div class="sprite"><img src="img/plague_doctor.png" alt="Спрайт: Чумной доктор" width="118" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: чумной</span></div>
+        <div class="meta">
+          <h3>Чумной доктор</h3>
+          <p class="desc">Маска с клювом и чумной туман.</p>
+          <p class="aliases">доктор · чумной · plague +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="жнец" data-cmd="!скин жнец" data-search="жнец reaper reaper жнец жнец 1 жнец reaper" title="Жнец: Коса, капюшон, коллекция душ." aria-label="Жнец — скопировать команду">
+        <span class="num" aria-hidden="true">11</span>
+        <div class="sprite"><img src="img/reaper.png" alt="Спрайт: Жнец" width="118" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: жнец</span></div>
+        <div class="meta">
+          <h3>Жнец</h3>
+          <p class="desc">Коса, капюшон, коллекция душ.</p>
+          <p class="aliases">жнец +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="горгулья" data-cmd="!скин горгулья" data-search="горгулья gargoyle gargoyle горгулья горгулья 1 горгулья gargoyle" title="Горгулья: Ожил под дождём на колокольне." aria-label="Горгулья — скопировать команду">
+        <span class="num" aria-hidden="true">12</span>
+        <div class="sprite"><img src="img/gargoyle.png" alt="Спрайт: Горгулья" width="142" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: горгулья</span></div>
+        <div class="meta">
+          <h3>Горгулья</h3>
+          <p class="desc">Ожил под дождём на колокольне.</p>
+          <p class="aliases">горгулья +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="кицунэ" data-cmd="!скин кицунэ" data-search="кицунэ kitsune kitsune кицунэ кицунэ · лиса · fox 1 кицунэ лиса kitsune fox" title="Кицунэ: Лисий хвост-оберег и прищур." aria-label="Кицунэ — скопировать команду">
+        <span class="num" aria-hidden="true">13</span>
+        <div class="sprite"><img src="img/kitsune.png" alt="Спрайт: Кицунэ" width="115" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: кицунэ</span></div>
+        <div class="meta">
+          <h3>Кицунэ</h3>
+          <p class="desc">Лисий хвост-оберег и прищур.</p>
+          <p class="aliases">кицунэ · лиса · fox +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="они" data-cmd="!скин они" data-search="они oni oni они они · демон 1 они демон oni" title="Они: Маска демона, рога и палица." aria-label="Они — скопировать команду">
+        <span class="num" aria-hidden="true">14</span>
+        <div class="sprite"><img src="img/oni.png" alt="Спрайт: Они" width="127" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: они</span></div>
+        <div class="meta">
+          <h3>Они</h3>
+          <p class="desc">Маска демона, рога и палица.</p>
+          <p class="aliases">они · демон +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="невеста" data-cmd="!скин невеста" data-search="невеста bride bride невеста невеста · призрак · ghost 1 невеста призрак bride ghost" title="Невеста: Фата-призрак зовёт за собой." aria-label="Невеста — скопировать команду">
+        <span class="num" aria-hidden="true">15</span>
+        <div class="sprite"><img src="img/bride.png" alt="Спрайт: Невеста" width="138" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: невеста</span></div>
+        <div class="meta">
+          <h3>Невеста</h3>
+          <p class="desc">Фата-призрак зовёт за собой.</p>
+          <p class="aliases">невеста · призрак · ghost +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="кукла" data-cmd="!скин кукла" data-search="кукла puppet puppet кукла кукла · марионетка 1 кукла марионетка puppet" title="Кукла: Кукла на нитях, что режет сама." aria-label="Кукла — скопировать команду">
+        <span class="num" aria-hidden="true">16</span>
+        <div class="sprite"><img src="img/puppet.png" alt="Спрайт: Кукла" width="115" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: кукла</span></div>
+        <div class="meta">
+          <h3>Кукла</h3>
+          <p class="desc">Кукла на нитях, что режет сама.</p>
+          <p class="aliases">кукла · марионетка +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="скелет" data-cmd="!скин скелет" data-search="скелет-рокер skeleton skeleton скелет скелет · рокер 1 скелет рокер skeleton" title="Скелет-рокер: Костяной рокер с гитарой." aria-label="Скелет-рокер — скопировать команду">
+        <span class="num" aria-hidden="true">17</span>
+        <div class="sprite"><img src="img/skeleton.png" alt="Спрайт: Скелет-рокер" width="146" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: скелет</span></div>
+        <div class="meta">
+          <h3>Скелет-рокер</h3>
+          <p class="desc">Костяной рокер с гитарой.</p>
+          <p class="aliases">скелет · рокер +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="маг" data-cmd="!скин маг" data-search="лунный маг moon_mage moon mage маг маг · mage 1 маг mage moon_mage" title="Лунный маг: Звёздная мантия и лунные чары." aria-label="Лунный маг — скопировать команду">
+        <span class="num" aria-hidden="true">18</span>
+        <div class="sprite"><img src="img/moon_mage.png" alt="Спрайт: Лунный маг" width="135" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: маг</span></div>
+        <div class="meta">
+          <h3>Лунный маг</h3>
+          <p class="desc">Звёздная мантия и лунные чары.</p>
+          <p class="aliases">маг · mage +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="кибергот" data-cmd="!скин кибергот" data-search="кибер-гот cyber_goth cyber goth кибергот кибергот · кибер · cyber 1 кибергот кибер cyber cyber_goth" title="Кибер-гот: Неон в венах, визор и когти." aria-label="Кибер-гот — скопировать команду">
+        <span class="num" aria-hidden="true">19</span>
+        <div class="sprite"><img src="img/cyber_goth.png" alt="Спрайт: Кибер-гот" width="130" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: кибергот</span></div>
+        <div class="meta">
+          <h3>Кибер-гот</h3>
+          <p class="desc">Неон в венах, визор и когти.</p>
+          <p class="aliases">кибергот · кибер · cyber +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="шут" data-cmd="!скин шут" data-search="шут jester jester шут шут 1 шут jester" title="Шут: Колокольчики и острые шутки." aria-label="Шут — скопировать команду">
+        <span class="num" aria-hidden="true">20</span>
+        <div class="sprite"><img src="img/jester.png" alt="Спрайт: Шут" width="114" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: шут</span></div>
+        <div class="meta">
+          <h3>Шут</h3>
+          <p class="desc">Колокольчики и острые шутки.</p>
+          <p class="aliases">шут +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="ангел" data-cmd="!скин ангел" data-search="темный ангел dark_angel dark angel ангел ангел · angel 1 ангел angel dark_angel" title="Тёмный ангел: Обугленные крылья и злая воля." aria-label="Тёмный ангел — скопировать команду">
+        <span class="num" aria-hidden="true">21</span>
+        <div class="sprite"><img src="img/dark_angel.png" alt="Спрайт: Тёмный ангел" width="143" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: ангел</span></div>
+        <div class="meta">
+          <h3>Тёмный ангел</h3>
+          <p class="desc">Обугленные крылья и злая воля.</p>
+          <p class="aliases">ангел · angel +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="некромант" data-cmd="!скин некромант" data-search="некромант necromancer necromancer некромант некромант 1 некромант necromancer" title="Некромант: Поднимает павших из тьмы." aria-label="Некромант — скопировать команду">
+        <span class="num" aria-hidden="true">22</span>
+        <div class="sprite"><img src="img/necromancer.png" alt="Спрайт: Некромант" width="125" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: некромант</span></div>
+        <div class="meta">
+          <h3>Некромант</h3>
+          <p class="desc">Поднимает павших из тьмы.</p>
+          <p class="aliases">некромант +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="охотник" data-cmd="!скин охотник" data-search="охотник hunter hunter охотник охотник 1 охотник hunter" title="Охотник: Серебряный арбалет, ноль пощады." aria-label="Охотник — скопировать команду">
+        <span class="num" aria-hidden="true">23</span>
+        <div class="sprite"><img src="img/hunter.png" alt="Спрайт: Охотник" width="142" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: охотник</span></div>
+        <div class="meta">
+          <h3>Охотник</h3>
+          <p class="desc">Серебряный арбалет, ноль пощады.</p>
+          <p class="aliases">охотник +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="демонесса" data-cmd="!скин демонесса" data-search="демонесса demoness demoness демонесса демонесса · демонеса 1 демонесса демонеса demoness" title="Демонесса: Рожки, алый огонь и стать." aria-label="Демонесса — скопировать команду">
+        <span class="num" aria-hidden="true">24</span>
+        <div class="sprite"><img src="img/demoness.png" alt="Спрайт: Демонесса" width="129" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: демонесса</span></div>
+        <div class="meta">
+          <h3>Демонесса</h3>
+          <p class="desc">Рожки, алый огонь и стать.</p>
+          <p class="aliases">демонесса · демонеса +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="кот" data-cmd="!скин кот" data-search="кот cat cat кот кот · котик 1 кот котик cat" title="Кот: Кот-вампир: гуляет сам по себе." aria-label="Кот — скопировать команду">
+        <span class="num" aria-hidden="true">25</span>
+        <div class="sprite"><img src="img/cat.png" alt="Спрайт: Кот" width="131" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: кот</span></div>
+        <div class="meta">
+          <h3>Кот</h3>
+          <p class="desc">Кот-вампир: гуляет сам по себе.</p>
+          <p class="aliases">кот · котик +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="мышь" data-cmd="!скин мышь" data-search="мышь-вампир bat bat мышь мышь · летучая 1 мышь летучая bat" title="Мышь-вампир: Перепончатые крылья и писк." aria-label="Мышь-вампир — скопировать команду">
+        <span class="num" aria-hidden="true">26</span>
+        <div class="sprite"><img src="img/bat.png" alt="Спрайт: Мышь-вампир" width="139" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: мышь</span></div>
+        <div class="meta">
+          <h3>Мышь-вампир</h3>
+          <p class="desc">Перепончатые крылья и писк.</p>
+          <p class="aliases">мышь · летучая +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="ворон" data-cmd="!скин ворон" data-search="ворон crow crow ворон ворон 1 ворон crow" title="Ворон: Вестник, знающий все секреты." aria-label="Ворон — скопировать команду">
+        <span class="num" aria-hidden="true">27</span>
+        <div class="sprite"><img src="img/crow.png" alt="Спрайт: Ворон" width="144" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: ворон</span></div>
+        <div class="meta">
+          <h3>Ворон</h3>
+          <p class="desc">Вестник, знающий все секреты.</p>
+          <p class="aliases">ворон +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="кролик" data-cmd="!скин кролик" data-search="кролик rabbit rabbit кролик кролик · заяц 1 кролик заяц rabbit" title="Кролик: Длинные уши и нож в лапках." aria-label="Кролик — скопировать команду">
+        <span class="num" aria-hidden="true">28</span>
+        <div class="sprite"><img src="img/rabbit.png" alt="Спрайт: Кролик" width="116" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: кролик</span></div>
+        <div class="meta">
+          <h3>Кролик</h3>
+          <p class="desc">Длинные уши и нож в лапках.</p>
+          <p class="aliases">кролик · заяц +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="енот" data-cmd="!скин енот" data-search="енот raccoon raccoon енот енот 1 енот raccoon" title="Енот: Воришка, который ещё и дерётся." aria-label="Енот — скопировать команду">
+        <span class="num" aria-hidden="true">29</span>
+        <div class="sprite"><img src="img/raccoon.png" alt="Спрайт: Енот" width="147" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: енот</span></div>
+        <div class="meta">
+          <h3>Енот</h3>
+          <p class="desc">Воришка, который ещё и дерётся.</p>
+          <p class="aliases">енот +1</p>
+        </div>
+      </article>
+      <article class="card" role="button" tabindex="0" data-reward="аксолотль" data-cmd="!скин аксолотль" data-search="аксолотль axolotl axolotl аксолотль аксолотль 1 аксолотль axolotl" title="Аксолотль: Милый, жуткий лунный аксолотль." aria-label="Аксолотль — скопировать команду">
+        <span class="num" aria-hidden="true">30</span>
+        <div class="sprite"><img src="img/axolotl.png" alt="Спрайт: Аксолотль" width="121" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: аксолотль</span></div>
+        <div class="meta">
+          <h3>Аксолотль</h3>
+          <p class="desc">Милый, жуткий лунный аксолотль.</p>
+          <p class="aliases">аксолотль +1</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="empty" id="empty">Никого не нашли. Попробуй <b>!скины</b> или другое имя — например «кицунэ», «кот», «маг».</p>
+  </section>
+
+  <footer>
+    Спрайты и команды синхронизированы с <b>bot/avatars.py</b> · арена 1920×220 · награда 300 баллов, 5 минут, до 12 бойцов
+    <br>Каталог: <b>mors530.github.io/gothic-fighters</b>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="toast-text"></span></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var grid = document.getElementById("grid");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  var q = document.getElementById("q");
+  var field = document.getElementById("field");
+  var clearBtn = document.getElementById("clear");
+  var found = document.getElementById("found");
+  var empty = document.getElementById("empty");
+  var randomBtn = document.getElementById("random");
+  var modeReward = document.getElementById("mode-reward");
+  var modeChat = document.getElementById("mode-chat");
+  var toast = document.getElementById("toast");
+  var toastText = document.getElementById("toast-text");
+  var mode = "reward";
+  var toastTimer = 0;
+  var TOTAL = cards.length;
+  var SEARCH = new Map();
+  cards.forEach(function (card) {
+    SEARCH.set(card, card.getAttribute("data-search").split(" "));
+  });
+
+  function norm(s) {
+    return (s || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
+  }
+
+  function showToast(message, isError) {
+    toastText.textContent = message;
+    toast.classList.toggle("err", !!isError);
+    toast.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 1900);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.padding = "0";
+    ta.style.border = "0";
+    ta.style.opacity = "0";
+    ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (err) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, cb) {
+    var finish = function (ok) {
+      if (ok) { cb(text); return; }
+      showToast("Не удалось скопировать — выдели вручную: " + text, true);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        finish(true);
+      }, function () {
+        finish(legacyCopy(text));
+      });
+      return;
+    }
+    finish(legacyCopy(text));
+  }
+
+  function copied(text) {
+    showToast("Скопировано: " + text);
+  }
+
+  function cardValue(card) {
+    return mode === "chat" ? card.getAttribute("data-cmd") : card.getAttribute("data-reward");
+  }
+
+  function flash(card) {
+    card.classList.remove("flash");
+    void card.offsetWidth;
+    card.classList.add("flash");
+    window.setTimeout(function () { card.classList.remove("flash"); }, 1200);
+  }
+
+  function pick(card, scroll) {
+    var value = cardValue(card);
+    flash(card);
+    if (scroll) {
+      try {
+        card.scrollIntoView({ block: "center", behavior: "smooth" });
+      } catch (err) {
+        card.scrollIntoView();
+      }
+    }
+    copyText(value, copied);
+  }
+
+  function visibleCards() {
+    return cards.filter(function (card) { return !card.hidden; });
+  }
+
+  function applyFilter() {
+    var words = norm(q.value).split(" ").filter(Boolean);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var tokens = SEARCH.get(card);
+      var hit = words.every(function (word) {
+        return tokens.some(function (token) {
+          return token.indexOf(word) === 0;
+        });
+      });
+      card.hidden = !hit;
+      if (hit) { shown += 1; }
+    });
+    field.classList.toggle("has-value", !!q.value);
+    found.innerHTML = "Найдено: <b>" + shown + "</b> из " + TOTAL;
+    empty.classList.toggle("show", shown === 0);
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () { pick(card, false); });
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+        event.preventDefault();
+        pick(card, false);
+      }
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".cmd[data-copy]"), function (btn) {
+    btn.addEventListener("click", function () {
+      copyText(btn.getAttribute("data-copy"), function () {
+        showToast("Скопировано: " + btn.getAttribute("data-copy"));
+      });
+    });
+  });
+
+  function setMode(next) {
+    mode = next;
+    modeReward.setAttribute("aria-pressed", String(next === "reward"));
+    modeChat.setAttribute("aria-pressed", String(next === "chat"));
+    cards.forEach(function (card) {
+      card.querySelector(".copy-hint").textContent = "Копировать: " + cardValue(card);
+    });
+  }
+
+  modeReward.addEventListener("click", function () { setMode("reward"); });
+  modeChat.addEventListener("click", function () { setMode("chat"); });
+
+  q.addEventListener("input", applyFilter);
+  clearBtn.addEventListener("click", function () {
+    q.value = "";
+    applyFilter();
+    q.focus();
+  });
+
+  randomBtn.addEventListener("click", function () {
+    var pool = visibleCards();
+    if (!pool.length) {
+      showToast("Список пуст — сбрось поиск", true);
+      return;
+    }
+    var card = pool[Math.floor(Math.random() * pool.length)];
+    pick(card, true);
+  });
+
+  setMode("reward");
+  applyFilter();
+})();
+</script>
+</body>
+</html>
