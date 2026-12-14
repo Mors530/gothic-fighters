@@ -304,6 +304,59 @@
   .empty.show{display:block}
   .empty b{color:var(--violet-soft)}
 
+  /* ------------------------------------------------------- tabs and secrets */
+  .hero-tabs{display:flex;justify-content:center;margin-top:18px}
+  .secret-badge{
+    position:absolute;z-index:3;top:8px;left:8px;
+    display:inline-flex;align-items:center;gap:4px;
+    padding:3px 8px;border-radius:999px;
+    font-size:10px;letter-spacing:.04em;line-height:1.2;
+    color:#ffe6b0;background:rgba(38,24,58,.88);
+    border:1px solid rgba(214,178,106,.48);
+    box-shadow:0 0 14px -6px rgba(201,168,106,.72);
+    pointer-events:none;backdrop-filter:blur(4px);
+  }
+  .card:hover .secret-badge,.card:focus-visible .secret-badge{
+    color:#fff3d6;border-color:rgba(230,198,130,.78);
+  }
+  .cmdgroups{display:grid;gap:14px;margin-top:16px}
+  .cmdgroup{
+    border:1px solid rgba(186,170,232,.14);border-radius:13px;
+    background:linear-gradient(180deg,rgba(21,17,31,.74),rgba(13,11,20,.72));
+    padding:14px;
+  }
+  @media (min-width:720px){.cmdgroup{padding:16px 18px}}
+  .cmdgroup h3{
+    margin:0 0 4px;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:#fff;font-weight:700;
+  }
+  .cmdgroup .group-lead{margin:0 0 11px;color:var(--muted);font-size:12.5px;line-height:1.55}
+  .cmdgroup .group-lead b{color:var(--ink)}
+  .cmdgroup .cmdgrid{margin-top:2px}
+  #view-commands .cmd .keys{max-width:140px}
+  #view-commands .cmd .keys kbd{white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:11px}
+  .secret-list{display:grid;gap:8px;grid-template-columns:1fr;margin:12px 0 0;padding:0;list-style:none}
+  @media (min-width:700px){.secret-list{grid-template-columns:1fr 1fr}}
+  .secret-list li{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:10px 12px;border-radius:11px;
+    border:1px solid rgba(214,178,106,.20);
+    background:rgba(33,24,45,.62);
+    color:var(--muted);font-size:12.5px;line-height:1.5;
+  }
+  .secret-list b{display:block;color:#ffe9bd;font-weight:650;letter-spacing:.01em}
+  .secret-list .secret-star{
+    flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+    display:grid;place-items:center;font-size:11px;color:#241636;
+    background:linear-gradient(160deg,#f0d59c,#c9a86a);
+    box-shadow:0 0 14px -4px rgba(201,168,106,.75);
+  }
+  .snow-note{
+    margin-top:12px;padding:10px 12px;border-radius:11px;font-size:12.5px;line-height:1.55;
+    border:1px dashed rgba(169,123,255,.34);background:rgba(45,28,76,.32);color:var(--muted);
+  }
+  .snow-note b{color:var(--violet-soft)}
+
   /* -------------------------------------------------------------------- toast */
   .toast{
     position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
@@ -345,9 +398,15 @@
       <span class="stat">до <b>12</b> бойцов</span>
       <span class="stat"><b>60</b> скинов</span>
     </div>
+    <div class="hero-tabs">
+      <div class="segment" id="view-tabs" role="tablist" aria-label="Разделы каталога">
+        <button type="button" role="tab" id="tab-fighters" aria-pressed="true" aria-controls="view-fighters">60 бойцов</button>
+        <button type="button" role="tab" id="tab-commands" aria-pressed="false" aria-controls="view-commands">Команды арены</button>
+      </div>
+    </div>
   </header>
 
-  <section class="panel" aria-labelledby="how-title">
+  <section class="panel" id="view-fighters" data-view-panel="fighters" aria-labelledby="how-title">
     <h2 id="how-title">Как призвать и управлять</h2>
     <p class="lead">
       Награда <b>«Призвать бойца»</b> за <b>300 баллов</b> канала поднимает твоего бойца на арену на <b>5 минут</b>,
@@ -382,7 +441,7 @@
     </div>
   </section>
 
-  <section class="panel" aria-labelledby="cat-title">
+    <section class="panel" data-view-panel="fighters" aria-labelledby="cat-title">
     <h2 id="cat-title">Каталог скинов</h2>
     <p class="lead">Выбери режим копирования, найди бойца по имени или алиасу и нажми на карточку — в буфере окажется нужное значение.</p>
 
@@ -491,6 +550,7 @@
       </article>
       <article class="card" role="button" tabindex="0" data-reward="чумной" data-cmd="!скин чумной" data-search="чумной доктор plague_doctor plague doctor чумной доктор · чумной · plague 1 доктор чумной plague plague_doctor" title="Чумной доктор: Маска с клювом и чумной туман." aria-label="Чумной доктор — скопировать команду">
         <span class="num" aria-hidden="true">10</span>
+        <span class="secret-badge" title="У этого бойца есть секретная команда">✦ Секрет</span>
         <div class="sprite"><img src="plague_doctor.png" onerror="this.onerror=null;this.src='img/plague_doctor.png'" alt="Спрайт: Чумной доктор" width="119" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: чумной</span></div>
         <div class="meta">
           <h3>Чумной доктор</h3>
@@ -536,6 +596,7 @@
       </article>
       <article class="card" role="button" tabindex="0" data-reward="невеста" data-cmd="!скин невеста" data-search="невеста bride bride невеста невеста · призрак · ghost 1 невеста призрак bride ghost" title="Невеста: Фата-призрак зовёт за собой." aria-label="Невеста — скопировать команду">
         <span class="num" aria-hidden="true">15</span>
+        <span class="secret-badge" title="У этого бойца есть секретная команда">✦ Секрет</span>
         <div class="sprite"><img src="bride.png" onerror="this.onerror=null;this.src='img/bride.png'" alt="Спрайт: Невеста" width="146" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: невеста</span></div>
         <div class="meta">
           <h3>Невеста</h3>
@@ -554,6 +615,7 @@
       </article>
       <article class="card" role="button" tabindex="0" data-reward="скелет" data-cmd="!скин скелет" data-search="скелет-рокер skeleton skeleton скелет скелет · рокер 1 скелет рокер skeleton" title="Скелет-рокер: Костяной рокер с гитарой." aria-label="Скелет-рокер — скопировать команду">
         <span class="num" aria-hidden="true">17</span>
+        <span class="secret-badge" title="У этого бойца есть секретная команда">✦ Секрет</span>
         <div class="sprite"><img src="skeleton.png" onerror="this.onerror=null;this.src='img/skeleton.png'" alt="Спрайт: Скелет-рокер" width="146" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: скелет</span></div>
         <div class="meta">
           <h3>Скелет-рокер</h3>
@@ -626,6 +688,7 @@
       </article>
       <article class="card" role="button" tabindex="0" data-reward="кот" data-cmd="!скин кот" data-search="кот cat cat кот кот · котик 1 кот котик cat" title="Кот: Кот-вампир: гуляет сам по себе." aria-label="Кот — скопировать команду">
         <span class="num" aria-hidden="true">25</span>
+        <span class="secret-badge" title="У этого бойца есть секретная команда">✦ Секрет</span>
         <div class="sprite"><img src="cat.png" onerror="this.onerror=null;this.src='img/cat.png'" alt="Спрайт: Кот" width="132" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: кот</span></div>
         <div class="meta">
           <h3>Кот</h3>
@@ -662,6 +725,7 @@
       </article>
       <article class="card" role="button" tabindex="0" data-reward="енот" data-cmd="!скин енот" data-search="енот raccoon raccoon енот енот 1 енот raccoon" title="Енот: Воришка, который ещё и дерётся." aria-label="Енот — скопировать команду">
         <span class="num" aria-hidden="true">29</span>
+        <span class="secret-badge" title="У этого бойца есть секретная команда">✦ Секрет</span>
         <div class="sprite"><img src="raccoon.png" onerror="this.onerror=null;this.src='img/raccoon.png'" alt="Спрайт: Енот" width="145" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: енот</span></div>
         <div class="meta">
           <h3>Енот</h3>
@@ -671,6 +735,7 @@
       </article>
       <article class="card" role="button" tabindex="0" data-reward="аксолотль" data-cmd="!скин аксолотль" data-search="аксолотль axolotl axolotl аксолотль аксолотль 1 аксолотль axolotl" title="Аксолотль: Милый, жуткий лунный аксолотль." aria-label="Аксолотль — скопировать команду">
         <span class="num" aria-hidden="true">30</span>
+        <span class="secret-badge" title="У этого бойца есть секретная команда">✦ Секрет</span>
         <div class="sprite"><img src="axolotl.png" onerror="this.onerror=null;this.src='img/axolotl.png'" alt="Спрайт: Аксолотль" width="124" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: аксолотль</span></div>
         <div class="meta">
           <h3>Аксолотль</h3>
@@ -932,6 +997,7 @@
       </article>
       <article class="card" role="button" tabindex="0" data-reward="жаба" data-cmd="!скин жаба" data-search="токсичная жаба toxic toad лягушка" title="Токсичная жаба: Ядовито-зелёная кожа и шляпа алхимика." aria-label="Токсичная жаба — скопировать команду">
         <span class="num" aria-hidden="true">59</span>
+        <span class="secret-badge" title="У этого бойца есть секретная команда">✦ Секрет</span>
         <div class="sprite"><img src="toxic_toad.png" onerror="this.onerror=null;this.src='img/toxic_toad.png'" alt="Спрайт: Токсичная жаба" width="170" height="160" loading="lazy" decoding="async"><span class="copy-hint">Копировать: жаба</span></div>
         <div class="meta">
           <h3>Токсичная жаба</h3>
@@ -951,6 +1017,87 @@
     </div>
 
     <p class="empty" id="empty">Никого не нашли. Попробуй <b>!скины</b> или другое имя — например «кицунэ», «кот», «маг».</p>
+  </section>
+
+  <section class="panel" id="view-commands" data-view-panel="commands" aria-labelledby="commands-title" hidden>
+    <h2 id="commands-title">Команды арены</h2>
+    <p class="lead">Коротко и по делу: что писать в чат, чтобы управлять бойцом, пить пиво, лепить снеговика и устраивать дуэли. В одном сообщении можно совместить <b>до трёх команд</b> — например, <em>!d !e</em> или <em>!w !f</em>. Русская раскладка и стрелки тоже работают.</p>
+    <div class="cmdgroups">
+      <div class="cmdgroup">
+        <h3>База и передвижение</h3>
+        <p class="group-lead">Сначала призови бойца наградой «Призвать бойца» (300 баллов), затем выбирай скин и управляй им из чата. Повторы <b>!aa / !a2</b> и <b>!dd / !d2</b> двигают дальше — до трёх шагов за команду.</p>
+        <div class="cmdgrid">
+          <button class="cmd" type="button" data-copy="!скин кицунэ"><span class="keys"><kbd>!скин &lt;имя&gt;</kbd></span><span class="txt"><b>Сменить скин</b>например, !скин кицунэ</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!скины"><span class="keys"><kbd>!скины</kbd></span><span class="txt"><b>Список скинов</b>все 60 имён в чат</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!боец кот"><span class="keys"><kbd>!боец</kbd></span><span class="txt"><b>Призвать бойца вручную</b>для стримера и модераторов</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!a"><span class="keys"><kbd>!a</kbd><kbd>←</kbd></span><span class="txt"><b>Шаг влево</b>!aa / !a2 — дальше, до трёх шагов</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!d"><span class="keys"><kbd>!d</kbd><kbd>→</kbd></span><span class="txt"><b>Шаг вправо</b>!dd / !d2 — дальше, до трёх шагов</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!w"><span class="keys"><kbd>!w</kbd><kbd>↑</kbd></span><span class="txt"><b>Прыжок с сальто</b>перепрыгнуть пулю</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!s"><span class="keys"><kbd>!s</kbd><kbd>↓</kbd></span><span class="txt"><b>Перекат-блок</b>−70 % урона и уклон от пуль</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!e"><span class="keys"><kbd>!e</kbd></span><span class="txt"><b>Меч</b>удар вблизи, 28–34 урона</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!f"><span class="keys"><kbd>!f</kbd></span><span class="txt"><b>Пистолет</b>выстрел, 18–22 урона</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!q"><span class="keys"><kbd>!q</kbd></span><span class="txt"><b>Сальто-танец</b>красивый разворот 2.5D</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!боец_тест"><span class="keys"><kbd>!боец_тест</kbd></span><span class="txt"><b>Тестовые манекены</b>для стримера и модераторов</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!бойцы_очистить"><span class="keys"><kbd>!бойцы_очистить</kbd></span><span class="txt"><b>Очистить арену</b>для стримера и модераторов</span><span class="cmd-badge">copy</span></button>
+        </div>
+      </div>
+
+      <div class="cmdgroup">
+        <h3>Бой, баффы и грязные приёмы</h3>
+        <p class="group-lead">Личные и общие кулдауны не дадут спамить, зато каждый приём по-своему меняет бой. <b>!дуэль</b> собирает соперников в центре, а <b>!лут</b> забирает добычу из упавшего аирдропа.</p>
+        <div class="cmdgrid">
+          <button class="cmd" type="button" data-copy="!зелье"><span class="keys"><kbd>!зелье</kbd></span><span class="txt"><b>Зелье силы</b>+50 % урона на 20 с</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!берсерк"><span class="keys"><kbd>!берсерк</kbd></span><span class="txt"><b>Берсерк</b>урон ×2, входящий ×1.5 на 15 с</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!щит"><span class="keys"><kbd>!щит</kbd></span><span class="txt"><b>Щит</b>поглощает до 15 урона на 15 с</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!капкан"><span class="keys"><kbd>!капкан</kbd></span><span class="txt"><b>Капкан</b>ловит первого врага рядом на 4 с</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!укус"><span class="keys"><kbd>!укус</kbd></span><span class="txt"><b>Вампиризм</b>50 % урона возвращается в HP</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!уменьшить @ник"><span class="keys"><kbd>!уменьшить &lt;ник&gt;</kbd></span><span class="txt"><b>Уменьшить</b>цель вдвое на 20 с и режет урон</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!граната"><span class="keys"><kbd>!граната</kbd></span><span class="txt"><b>Граната</b>−5 HP всем активным бойцам</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!аптечка"><span class="keys"><kbd>!аптечка</kbd></span><span class="txt"><b>Аптечка</b>+10 HP себе</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!дуэль @ник"><span class="keys"><kbd>!дуэль &lt;ник&gt;</kbd></span><span class="txt"><b>Дуэль</b>25 с, победа нокаутом или по HP</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!лут"><span class="keys"><kbd>!лут</kbd></span><span class="txt"><b>Забрать аирдроп</b>зелье, отхил, корона или мимик</span><span class="cmd-badge">copy</span></button>
+        </div>
+      </div>
+
+      <div class="cmdgroup">
+        <h3>Пиво и троллинг</h3>
+        <p class="group-lead">Четыре кружки — и боец уезжает в готический гробик. <b>!рассол</b> мигом возвращает к жизни, а <b>!снежок</b> и <b>!пинок</b> разнообразят вечер без урона.</p>
+        <div class="cmdgrid">
+          <button class="cmd" type="button" data-copy="!пиво"><span class="keys"><kbd>!пиво</kbd></span><span class="txt"><b>Пиво</b>+1 кружка; на 4-й — гробик на 12 с</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!налить @ник"><span class="keys"><kbd>!налить &lt;ник&gt;</kbd></span><span class="txt"><b>Угостить пивом</b>соперник получает +1 стадию</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!рассол"><span class="keys"><kbd>!рассол</kbd></span><span class="txt"><b>Протрезветь</b>сбрасывает опьянение и поднимает из гробика</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!снежок"><span class="keys"><kbd>!снежок</kbd></span><span class="txt"><b>Снежок</b>0 урона, но иней и снежная пыль</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!пинок @ник"><span class="keys"><kbd>!пинок &lt;ник&gt;</kbd></span><span class="txt"><b>Пинок</b>отправляет соперника в противоположный край</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!похоронить @ник"><span class="keys"><kbd>!похоронить &lt;ник&gt;</kbd></span><span class="txt"><b>Надгробие</b>эпитафия для недавно павшего бойца</span><span class="cmd-badge">copy</span></button>
+        </div>
+      </div>
+
+      <div class="cmdgroup">
+        <h3>Зимняя арена</h3>
+        <p class="group-lead">Ёлка и снеговик собираются всем чатом, а прогресс сохраняется между обновлениями OBS. Следи за номинациями и не забудь про зимнюю награду.</p>
+        <div class="cmdgrid">
+          <button class="cmd" type="button" data-copy="!украсить"><span class="keys"><kbd>!украсить</kbd></span><span class="txt"><b>Украсить ёлку</b>игрушка, гирлянда или звезда — 14 шагов</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!ёлочка гори"><span class="keys"><kbd>!ёлочка гори</kbd></span><span class="txt"><b>Зажечь огоньки</b>повторный вызов — золотая волна</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!снеговик"><span class="keys"><kbd>!снеговик</kbd></span><span class="txt"><b>Слепить снеговика</b>8 этапов, личный КД 60 с</span><span class="cmd-badge">copy</span></button>
+          <button class="cmd" type="button" data-copy="!итоги"><span class="keys"><kbd>!итоги</kbd></span><span class="txt"><b>Итоги сезона</b>алиасы: !сезон, !зимнийтоп · КД 30 с</span><span class="cmd-badge">copy</span></button>
+        </div>
+        <div class="snow-note">❄️ <b>Награда за 100 баллов «А снег идёт»</b> запускает зимний снегопад на виджете — 10 секунд, а повторный выкуп продлевает его ещё на 10.</div>
+      </div>
+
+      <div class="cmdgroup">
+        <h3>Секретные команды (7 персонажей)</h3>
+        <p class="group-lead">У семи бойцов припрятана своя пасхалка. Команды не раскрываем — только намёки. Выбери скин и попробуй угадать!</p>
+        <ul class="secret-list">
+          <li><span class="secret-star">✦</span><span><b>Кот (№25)</b>Усатый вампир в шляпе явно что-то прячет. Может, за пазухой?</span></li>
+          <li><span class="secret-star">✦</span><span><b>Чумной доктор</b>Клюв, чумной туман и очень спорная клятва Гиппократа.</span></li>
+          <li><span class="secret-star">✦</span><span><b>Енот с битой</b>Любит рыться в мусоре. Иногда — очень метательно.</span></li>
+          <li><span class="secret-star">✦</span><span><b>Скелет-рокер</b>В его костях живёт целый концерт. Главное — не сорвать голос.</span></li>
+          <li><span class="secret-star">✦</span><span><b>Токсичная жаба</b>Кажется, она вот-вот что-то квакнет. И это будет громко.</span></li>
+          <li><span class="secret-star">✦</span><span><b>Призрачная невеста</b>Она уже рядом. И очень хочет кого-нибудь напугать.</span></li>
+          <li><span class="secret-star">✦</span><span><b>Аксолотль</b>Милота настолько сильная, что хочется пускать пузыри.</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <footer>
@@ -977,6 +1124,10 @@
   var modeChat = document.getElementById("mode-chat");
   var toast = document.getElementById("toast");
   var toastText = document.getElementById("toast-text");
+  var viewTabs = document.getElementById("view-tabs");
+  var tabFighters = document.getElementById("tab-fighters");
+  var tabCommands = document.getElementById("tab-commands");
+  var viewPanels = Array.prototype.slice.call(document.querySelectorAll("[data-view-panel]"));
   var mode = "reward";
   var toastTimer = 0;
   var TOTAL = cards.length;
@@ -1120,6 +1271,22 @@
   modeReward.addEventListener("click", function () { setMode("reward"); });
   modeChat.addEventListener("click", function () { setMode("chat"); });
 
+  function setView(view) {
+    var commands = view === "commands";
+    tabFighters.setAttribute("aria-pressed", String(!commands));
+    tabCommands.setAttribute("aria-pressed", String(commands));
+    viewPanels.forEach(function (panel) {
+      panel.hidden = panel.getAttribute("data-view-panel") !== view;
+    });
+    if (!commands) applyFilter();
+  }
+
+  viewTabs.addEventListener("click", function (event) {
+    var button = event.target.closest ? event.target.closest("button") : null;
+    if (!button) return;
+    setView(button.id === "tab-commands" ? "commands" : "fighters");
+  });
+
   q.addEventListener("input", applyFilter);
   clearBtn.addEventListener("click", function () {
     q.value = "";
@@ -1139,6 +1306,7 @@
 
   setMode("reward");
   applyFilter();
+  setView("fighters");
 })();
 </script>
 </body>
